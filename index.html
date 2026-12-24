@@ -161,6 +161,38 @@ html[lang=en] .tabs button{font-size:clamp(21px,3.8vw,36px);font-weight:750}
  .sh-view:hover{transform:none}
  .sh-cycle:hover .icon{transform:rotate(58deg)}
 }
+/* 问辰的对话示例，气泡提前为完整回复留出行高。 */
+.wen-window{
+ display:block;width:100%;overflow:hidden;background:white;text-align:left;
+ border:1.6px solid var(--ink);border-radius:13px 16px 13px 14px;box-shadow:4px 5px #ffb9b9;
+ transform:rotate(1deg);transition:transform .35s var(--ease);font-size:14px;line-height:1.65;
+}
+.wen-window .bar{color:var(--body)}
+.wen-moon{position:absolute;right:12px;width:21px;height:21px}
+.wen-chat{display:grid;gap:14px;padding:18px 5% 16px}
+.wen-line{display:grid;align-items:start;justify-items:start;min-width:0}
+.wen-line::before,.wen-speech{grid-area:1/1;padding:8px 12px;overflow-wrap:anywhere}
+.wen-line::before{content:attr(data-full);visibility:hidden}
+.wen-question{justify-items:end;margin-left:7%}
+.wen-question .wen-speech{background:#ffdcde;border-radius:15px 15px 3px 15px}
+.wen-answer{display:grid;grid-template-columns:27% minmax(0,1fr);align-items:center;gap:3%}
+.wen-reader{width:100%;overflow:visible}
+.wen-answer .wen-speech{background:#f5f3f1;border-radius:15px 15px 15px 3px}
+.wen-speech.is-typing:after{content:"";display:inline-block;width:2px;height:1em;vertical-align:-.13em;margin-right:-2px;background:var(--berry)}
+.wen-wait{display:flex;align-items:center;justify-content:center;gap:5px;height:1.65em;padding:0 4px}
+.wen-wait i{width:6px;height:6px;border-radius:50%;background:#b47a7f}
+.wen-wait i:nth-child(2){background:#da969a}
+.wen-wait i:nth-child(3){background:#ffbcbc}
+.wen-play .icon{width:16px;height:16px}
+.wen-play .icon path{display:none}
+.wen-project[data-demo="ready"] .wen-start,.wen-project[data-demo="playing"] .wen-skip,.wen-project[data-demo="done"] .wen-replay{display:block}
+.wen-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(hover:hover){.wen-window:hover{transform:none}}
+@media(max-width:760px){
+ .wen-window{font-size:13px}
+ .wen-line::before,.wen-speech{padding:8px 10px}
+ .wen-chat{gap:12px;padding:15px 5%}
+}
 /* 笔记与工具 */
 .filters{gap:25px;margin-bottom:18px}
 .filters button{position:relative;min-height:44px;padding:0 3px;color:var(--muted);isolation:isolate;font-size:15px}
@@ -865,9 +897,56 @@ html.ed-open{overflow:hidden;overscroll-behavior:none}
         <div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></svg><span data-l="zh">微信小程序</span><span data-l="en">WeChat Mini Program</span></div>
         <h2><span data-l="zh">山海有木</span><span data-l="en">Shanhai Youmu</span></h2>
         <p><span data-l="zh">我把水电费、网费和订气的入口放进了同一个微信小程序。每办完一件就打个勾，打开首页就知道这个月还差哪几项。</span><span data-l="en">I put water, electricity, internet bills and gas orders in one WeChat Mini Program. I check things off as I go, so I can see what’s left for the month at a glance.</span></p>
-        <button type="button" class="jump sh-cycle" aria-describedby="sh-time"><span><span data-l="zh">换个时段看看</span><span data-l="en">Change the light</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M4.5 8a8.5 8.5 0 0 1 16.1 1M19.5 16A8.5 8.5 0 0 1 3.4 15"/></svg></button>
+        <button type="button" class="jump sh-cycle" aria-describedby="sh-time"><span><span data-l="zh">试试点击图片</span><span data-l="en">Try tapping the image</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M4.5 8a8.5 8.5 0 0 1 16.1 1M19.5 16A8.5 8.5 0 0 1 3.4 15"/></svg></button>
        </div>
        <span class="number" aria-hidden="true">03</span>
+      </article>
+      <article class="project wen-project" data-demo="ready">
+       <div>
+        <div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H8a5 5 0 0 0-5 5v5a5 5 0 0 0 4 5v3l5-3h4a5 5 0 0 0 5-5v-2M7 10h4m-4 4h9M18 2q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4Z"/></svg>AI Agent</div>
+        <h2><span data-l="zh">问辰</span><span data-l="en">Wenchen</span></h2>
+        <p><span data-l="zh">我妈特别爱算命。给她做「山海有木」时，我就专门请了位 AI 助手，陪她聊八字、说节气。问辰的回答会逐字显示，哪天想起新问题，她还能翻出上次的对话接着聊。</span><span data-l="en">My mom loves fortune-telling. When I built Shanhai Youmu for her, I added Wenchen, an AI assistant she can ask about BaZi and the 24 solar terms. She can read replies as they come in and pick up an old conversation anytime.</span></p>
+        <button type="button" class="jump wen-play" aria-controls="wen-chat">
+         <span id="wen-action">看看对话示例</span>
+         <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path class="wen-start" d="M5 3 16 10 5 17Z"/><path class="wen-skip" d="M3 4 12 10 3 16ZM16 4V16"/><path class="wen-replay" d="M3 8a7 7 0 1 1 1 7M3 3v5h5"/></svg>
+        </button>
+       </div>
+       <div class="picture">
+        <button type="button" class="wen-window" aria-labelledby="wen-title wen-action" aria-describedby="wen-status">
+         <span class="bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="wen-title"><span data-l="zh">问辰 · 对话示例</span><span data-l="en">Wenchen · Sample chat</span></span>
+          <svg class="wen-moon" viewBox="0 0 24 24" stroke="#262321" stroke-width="1.55" stroke-linejoin="round" aria-hidden="true"><path fill="#fff3ab" d="M12 3a9 9 0 1 0 9 12C11 18 7 10 12 3Z"/><path d="M18 2q0 5 4 5-4 0-4 5 0-5-4-5 4 0 4-5Z" fill="#ffd2d3"/></svg>
+         </span>
+         <span class="wen-chat" id="wen-chat" aria-hidden="true">
+          <span class="wen-line wen-question"><span class="wen-speech"></span></span>
+          <span class="wen-answer">
+           <svg class="wen-reader" viewBox="0 0 100 110" aria-hidden="true">
+            <g class="pig" transform="translate(51 59) scale(.41)">
+             <path fill="#fff" d="M-56 3C-74-19-108-22-112-6Q-117 5-101 9Q-110 21-93 25Q-93 41-69 31Z M53 9C79-19 105-16 109-3Q114 8 100 11Q108 26 91 26Q89 37 66 32Z"/>
+             <g transform="rotate(-7)">
+              <path d="M-68 31Q-67 4-62-35L-58-51Q-79-81-41-68Q-2-86 39-68Q78-80 57-50Q66-20 65 28L49 70H-53Z"/>
+              <use href="#pig-face" transform="translate(4 -13) scale(.93)"/>
+              <use href="#pig-ring" transform="translate(-3 -104) rotate(-8) scale(.91)"/>
+             </g>
+             <path fill="#ffabaf" d="M-77 21Q-42 20 0 41Q44 19 84 23L77 91Q31 92 4 109Q-33 91-70 91Z"/>
+             <path fill="#fffaf0" d="M2 39Q-26 18-67 14L-60 81Q-24 83 3 101Q33 83 67 80L73 15Q34 18 2 39Z"/>
+             <path fill="none" d="M2 39L3 101M-46 40Q-28 43-18 50M-44 54L-27 59" stroke-width="4.2"/>
+             <use href="#pig-star" transform="translate(38 52) rotate(13) scale(.68)"/>
+             <path d="M-70 40Q-56 36-52 48Q-50 57-59 60Q-50 69-68 72Q-89 76-89 57Q-88 43-70 40ZM74 38Q56 39 57 50Q57 56 64 58Q52 69 73 71Q93 71 92 55Q92 41 74 38Z"/>
+            </g>
+            <g fill="#fff0a2" stroke="#211f1e" stroke-linejoin="round" stroke-width="1.55">
+             <path d="M13 22Q13 28 19 29Q13 29 13 36Q12 29 7 29Q13 28 13 22Z"/>
+             <path d="M85 12Q85 19 92 20Q85 20 85 27Q84 20 78 20Q85 19 85 12Z"/>
+            </g>
+           </svg>
+           <span class="wen-line"><span class="wen-speech"><span class="wen-wait"><i></i><i></i><i></i></span><span class="wen-text"></span></span></span>
+          </span>
+         </span>
+        </button>
+        <span class="wen-status" id="wen-status" role="status" aria-atomic="true"></span>
+       </div>
+       <span class="number" aria-hidden="true">04</span>
       </article>
      </section>
 
@@ -1061,6 +1140,45 @@ function cycleLandscape(){
 }
 landscape.addEventListener('click',cycleLandscape);
 $('.sh-cycle').addEventListener('click',cycleLandscape);
+
+// 用固定的节气问答演示逐字回复。切换语言时保留进度，不请求模型。
+const wenDemo=$('.wen-project'), wenAction=$('#wen-action');
+const wenQuestion=$('.wen-question .wen-speech'), wenAnswer=$('.wen-text'), wenWait=$('.wen-wait');
+let wenTimer, wenStart=0;
+function renderWenDemo(){
+  clearTimeout(wenTimer);
+  const question=text('春分，分的是什么？','What does the 分 in 春分 mean?');
+  const answer=text('分的是昼夜。春分前后，白天和黑夜几乎一样长。','分 means “divide.” Around the spring equinox, day and night are nearly equal in length.');
+  const elapsed=performance.now()-wenStart;
+  if(wenDemo.dataset.demo==='playing' && (elapsed>=3350 || reduced.matches))wenDemo.dataset.demo='done';
+  const playing=wenDemo.dataset.demo==='playing', done=wenDemo.dataset.demo==='done';
+  const qLength=playing?Math.min(question.length,1+Math.floor(elapsed/720*question.length)):question.length;
+  const aLength=done?answer.length:playing?Math.floor(limit((elapsed-1100)/2250)*answer.length):0;
+  const q=question.slice(0,qLength), a=answer.slice(0,aLength);
+  if(wenQuestion.textContent!==q)wenQuestion.textContent=q;
+  if(wenAnswer.textContent!==a)wenAnswer.textContent=a;
+  wenQuestion.classList.toggle('is-typing',qLength<question.length);
+  wenAnswer.classList.toggle('is-typing',playing && aLength>0);
+  wenWait.hidden=aLength>0;
+  if(wenAction.lang!==language || wenAction.dataset.state!==wenDemo.dataset.demo){
+    wenAction.lang=language;
+    wenAction.dataset.state=wenDemo.dataset.demo;
+    wenQuestion.parentElement.dataset.full=question;
+    wenAnswer.closest('.wen-line').dataset.full=answer;
+    wenAction.textContent=done?text('再看一次','Replay chat'):playing?text('直接看完','Show full reply'):text('看看对话示例','See a sample chat');
+    $('#wen-status').textContent=done?question+' '+answer:question;
+  }
+  if(playing)wenTimer=setTimeout(renderWenDemo,25);
+}
+function playWenDemo(){
+  wenDemo.dataset.demo=wenDemo.dataset.demo==='playing'?'done':'playing';
+  wenStart=performance.now();
+  renderWenDemo();
+}
+$('.wen-play').addEventListener('click',playWenDemo);
+$('.wen-window').addEventListener('click',playWenDemo);
+reduced.addEventListener('change',renderWenDemo);
+
 function setLanguage(lang){
   language=lang;
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
@@ -1069,6 +1187,7 @@ function setLanguage(lang){
   all('[data-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.label.split('|')[lang==='zh'?0:1]));
   updateTerm();
   showLandscape();
+  renderWenDemo();
   resetCopy();
   positionLine(false);
   queueRender();
