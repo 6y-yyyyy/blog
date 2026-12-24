@@ -905,7 +905,7 @@ html.ed-open{overflow:hidden;overscroll-behavior:none}
        <div>
         <div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H8a5 5 0 0 0-5 5v5a5 5 0 0 0 4 5v3l5-3h4a5 5 0 0 0 5-5v-2M7 10h4m-4 4h9M18 2q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4Z"/></svg>AI Agent</div>
         <h2><span data-l="zh">问辰</span><span data-l="en">Wenchen</span></h2>
-        <p><span data-l="zh">我妈特别爱算命。给她做「山海有木」时，我就专门请了位 AI 助手，陪她聊八字、说节气。问辰的回答会逐字显示，哪天想起新问题，她还能翻出上次的对话接着聊。</span><span data-l="en">My mom loves fortune-telling. When I built Shanhai Youmu for her, I added Wenchen, an AI assistant she can ask about BaZi and the 24 solar terms. She can read replies as they come in and pick up an old conversation anytime.</span></p>
+        <p><span data-l="zh">山海有木原本就是做给我老妈用的一个小助手，想到她喜欢研究算命，于是我给她接了个agent，将我俩的生辰八字装了进去，现在问辰成了她的专用算命助理。</span><span data-l="en">I originally built Shanhai Youmu as a little helper for my mom. She loves learning about fortune-telling, so I added an AI agent and gave it both our BaZi charts. Now Wenchen is her very own fortune-telling assistant.</span></p>
         <button type="button" class="jump wen-play" aria-controls="wen-chat">
          <span id="wen-action">看看对话示例</span>
          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path class="wen-start" d="M5 3 16 10 5 17Z"/><path class="wen-skip" d="M3 4 12 10 3 16ZM16 4V16"/><path class="wen-replay" d="M3 8a7 7 0 1 1 1 7M3 3v5h5"/></svg>
@@ -1147,8 +1147,8 @@ const wenQuestion=$('.wen-question .wen-speech'), wenAnswer=$('.wen-text'), wenW
 let wenTimer, wenStart=0;
 function renderWenDemo(){
   clearTimeout(wenTimer);
-  const question=text('春分，分的是什么？','What does the 分 in 春分 mean?');
-  const answer=text('分的是昼夜。春分前后，白天和黑夜几乎一样长。','分 means “divide.” Around the spring equinox, day and night are nearly equal in length.');
+  const question=text('我今年有没有出远门的运呀？','Will I travel far from home this year?');
+  const answer=text('从你的八字来看，今年驿马星动，有远行的迹象。说不定会有一场意料之外的旅行呢。','Your BaZi chart shows an active Traveling Horse star this year, a sign of travel. You might even take a trip you never expected.');
   const elapsed=performance.now()-wenStart;
   if(wenDemo.dataset.demo==='playing' && (elapsed>=3350 || reduced.matches))wenDemo.dataset.demo='done';
   const playing=wenDemo.dataset.demo==='playing', done=wenDemo.dataset.demo==='done';
