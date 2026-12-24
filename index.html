@@ -120,6 +120,47 @@ html[lang=en] .tabs button{font-size:clamp(21px,3.8vw,36px);font-weight:750}
 .hint{font-size:12px;line-height:1.5;margin-top:6px;color:var(--muted)}
 .mini{display:block;transform:rotate(1.25deg);transition:transform .35s var(--ease);outline-offset:8px}
 .mini svg{width:100%;height:auto}
+/* 山海有木：用同一幅插图演示小程序里的四种光照。 */
+.sh-view{
+ --sky:#ffcfba;--haze:#fff6d7;--sun:#ff976e;--sea:#90cfcc;--ridge:#c8ab9b;
+ --rock:#92bca6;--shade:#558883;--leaf:#bedb86;--pine:#69a577;--edge:#334b48;
+ display:block;width:100%;overflow:hidden;border:1.6px solid var(--ink);border-radius:16px 14px 16px 13px;
+ background:white;box-shadow:4px 5px 0 #ffb9b9;transform:rotate(-1deg);transition:transform .35s var(--ease);
+}
+.sh-view[data-light="day"]{
+ --sky:#93d5f9;--haze:#f6fcff;--sun:#ffdc69;--sea:#66c8d3;--ridge:#85b9d1;
+ --rock:#8cc2af;--shade:#448887;--leaf:#bae180;--pine:#5fab70;--edge:#25494b;
+}
+.sh-view[data-light="dusk"]{
+ --sky:#db91a5;--haze:#ffdf9c;--sun:#fff0bd;--sea:#b792ac;--ridge:#c38289;
+ --rock:#a67d94;--shade:#625c7b;--leaf:#f6ba72;--pine:#d87969;--edge:#523850;
+}
+.sh-view[data-light="night"]{
+ --sky:#1e2d59;--haze:#96b1dc;--sun:#fff7c8;--sea:#426599;--ridge:#465e8e;
+ --rock:#547594;--shade:#2d4869;--leaf:#77aaa4;--pine:#497f85;--edge:#192844;
+}
+.sh-top,.sh-bottom,.sh-meter{display:flex;align-items:center}
+.sh-top,.sh-bottom{height:34px;padding:0 5%;justify-content:space-between;font-size:12px;line-height:1.2;font-weight:600}
+.sh-top{border-bottom:1.4px solid}
+.sh-bottom{height:38px;border-top:1.4px solid}
+.sh-meter{gap:4px;font:600 12px/1.2 "Segoe UI",Arial,sans-serif}
+.sh-meter i{width:15px;height:5px;border-radius:6px;background:var(--rose)}
+.sh-meter i:last-child{background:var(--line)}
+.sh-meter i:first-child{margin-left:5px}
+.sh-art{width:100%;height:auto;pointer-events:none}
+.sh-art stop,.sh-art path,.sh-art circle,.sh-art g{transition:stop-color .65s,fill .65s,stroke .65s,opacity .55s,transform .7s var(--ease)}
+.sh-orb{transform:translate(140px,46px)}
+[data-light="day"] .sh-orb{transform:translate(159px,25px)}
+[data-light="dusk"] .sh-orb{transform:translate(161px,60px)}
+[data-light="night"] .sh-orb{transform:translate(139px,30px)}
+.sh-stars,[data-light="night"] .sh-birds{opacity:0}
+[data-light="night"] .sh-stars{opacity:1}
+[data-light="night"] .sh-clouds{opacity:.23}
+.sh-cycle .icon{transition:transform .48s var(--ease)}
+@media (hover:hover){
+ .sh-view:hover{transform:none}
+ .sh-cycle:hover .icon{transform:rotate(58deg)}
+}
 /* 笔记与工具 */
 .filters{gap:25px;margin-bottom:18px}
 .filters button{position:relative;min-height:44px;padding:0 3px;color:var(--muted);isolation:isolate;font-size:15px}
@@ -728,6 +769,106 @@ html.ed-open{overflow:hidden;overscroll-behavior:none}
        </div>
        <span class="number" aria-hidden="true">02</span>
       </article>
+      <article class="project sh-project">
+       <div class="picture">
+        <button type="button" class="sh-view" data-light="dawn" data-label="切换山海光照|Change the time of day" aria-describedby="sh-time">
+         <span class="sh-top">
+          <span id="sh-time" aria-live="polite" aria-atomic="true">晨光</span>
+          <svg width="54" height="20" viewBox="0 0 54 20" aria-hidden="true" fill="none">
+           <rect x=".7" y=".7" width="52.6" height="18.6" rx="9.3" stroke="#cbc6c3"/>
+           <path d="M27 5V15" stroke="#d9d4d2"/>
+           <circle cx="10" cy="10" r="1.3" fill="currentColor"/><circle cx="15" cy="10" r="1.8" fill="currentColor"/><circle cx="20" cy="10" r="1.3" fill="currentColor"/>
+           <circle cx="40" cy="10" r="5" stroke="currentColor" stroke-width="1.4"/><circle cx="40" cy="10" r="2" fill="currentColor"/>
+          </svg>
+         </span>
+         <svg class="sh-art" viewBox="0 0 332 150" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+          <defs>
+           <linearGradient id="sh-sky" x2="0%" y2="100%">
+            <stop stop-color="var(--sky)"/><stop offset=".93" stop-color="var(--haze)"/>
+           </linearGradient>
+           <linearGradient id="sh-sea" x2="0%" y2="100%">
+            <stop stop-color="var(--haze)"/><stop offset=".87" stop-color="var(--sea)"/>
+           </linearGradient>
+           <path id="sh-spark" d="M0-3.8Q.5-.3 3.7 0Q.5.5 0 4Q-.4.5-3.8 0Q-.5-.3 0-3.8Z"/>
+          </defs>
+          <path fill="url(#sh-sky)" d="M0 0H332V99H0Z"/>
+          <g class="sh-orb" fill="var(--sun)">
+           <circle r="25" opacity=".15"/><circle r="19" opacity=".28"/><circle r="14.5"/>
+          </g>
+          <g class="sh-clouds" fill="#fff" opacity=".82">
+           <path d="M-3 31H57Q60 26 49 26C47 16 34 18 31 21C27 9 9 9 8 23Q1 22-3 26Z"/>
+           <path d="M258 35Q259 31 271 30Q275 21 283 25C288 11 307 18 305 28Q314 28 315 35Z"/>
+           <path d="M63 31H74M275 41H299M306 41H309M118 53H143M147 53H155" stroke="white" stroke-width="1.6"/>
+          </g>
+          <g class="sh-birds" fill="none" stroke="var(--edge)" stroke-width="1.55">
+           <path d="M82 24q5-1 9 4q2-6 8-7M104 14q3 0 6 3q2-4 5-4"/>
+          </g>
+          <g class="sh-stars" fill="#fff8c9">
+           <use href="#sh-spark" x="74" y="15"/><use href="#sh-spark" x="99" y="33"/><use href="#sh-spark" x="174" y="18"/>
+           <use href="#sh-spark" x="268" y="26"/><use href="#sh-spark" x="310" y="11"/>
+           <path d="M28 10h2v2h-2zM54 40h2v2h-2zM108 11h2v2h-2zM199 25h2v2h-2zM294 48h2v2h-2zM321 32h2v2h-2z"/>
+          </g>
+          <path fill="var(--ridge)" opacity=".62" d="M0 60Q17 54 27 68T61 75L103 91Q114 70 125 80L142 63Q151 55 160 67L184 79L236 65L258 48Q270 38 279 53L294 73Q307 56 318 63L332 51V100H0Z"/>
+          <path fill="var(--shade)" opacity=".46" d="M0 83Q15 69 30 79L68 98H136L169 78L237 68L286 89Q302 74 312 78L332 68V101H0Z"/>
+          <path fill="url(#sh-sea)" d="M0 95H332V150H0Z"/>
+          <path fill="var(--shade)" opacity=".2" d="M161 103H288L257 109L263 113L237 114L249 119L211 123L225 118L199 117L208 111Z M18 119H132L103 127L108 130L72 131L89 135L48 132L61 129Z"/>
+          <g fill="none" stroke="var(--haze)" stroke-width="1.8">
+           <path d="M128 101H164M143 106H156M133 111H167M140 116H158M128 123H148M145 131H159M114 139H147M4 102H19M303 110H328M11 132H33M47 143H79M174 115H194M154 141H177M281 140H311M321 120H332"/>
+          </g>
+          <!-- 远峰和落入海湾的瀑布 -->
+          <g stroke="var(--edge)" stroke-width="1.65">
+           <path fill="var(--rock)" d="M151 98L167 81L176 66Q185 57 191 62L207 37L213 36L222 21Q226 15 232 23L244 46L250 43Q255 42 259 53L270 75L277 79L293 99Q223 105 151 98Z"/>
+           <path fill="var(--shade)" stroke="none" d="M226 20L222 42L218 52L223 59L208 80L203 85L198 99Q245 101 291 98L277 80L269 76L254 48L251 45L245 48L232 24Z"/>
+           <path fill="var(--haze)" opacity=".92" stroke="none" d="M216 33L224 21Q226 18 230 23L237 36L229 32L226 37L222 31Z"/>
+           <path fill="none" stroke-width="1.3" d="M185 75L191 62M204 54L209 46M244 46L238 58M253 61L261 76M226 59L232 50"/>
+           <path fill="var(--pine)" d="M155 100Q157 91 164 92Q166 84 175 85Q183 76 189 87Q202 79 208 94Q215 92 221 99Z M228 100Q237 85 244 91Q248 81 255 84Q265 75 271 88Q282 86 284 93Q293 90 297 99Z"/>
+           <path fill="#d6f7f5" d="M211 69Q218 65 226 69L224 81L230 84Q227 93 234 102H208L213 93L212 83L216 80Z"/>
+           <path fill="none" stroke="#76bdc6" stroke-width="1.5" d="M220 72L219 83M222 86L222 95M216 91L215 98"/>
+           <path fill="#f7ffff" d="M201 104Q202 97 210 100Q211 94 218 99Q226 93 231 99Q239 96 241 103Q223 107 201 104Z"/>
+          </g>
+          <!-- 近岸的小树和纸船 -->
+          <g stroke="var(--edge)" stroke-width="1.85">
+           <path fill="var(--pine)" d="M14 118Q15 110 29 109Q31 100 39 103Q44 91 55 99Q81 96 94 100Q108 96 114 107Q126 107 128 114L136 119Q91 126 14 118Z"/>
+           <path fill="var(--leaf)" stroke="none" d="M30 112Q57 95 92 102Q98 108 116 112Q72 109 53 117Z"/>
+           <path fill="#b68b6b" d="M61 109Q75 102 71 88Q70 81 52 72L55 69L71 77L67 60L76 57L77 78Q88 77 94 63L100 66Q94 79 82 84Q80 100 91 106L78 105L76 110L71 106Z"/>
+           <path fill="var(--pine)" d="M29 71Q20 59 33 54Q32 42 46 42Q50 33 61 39Q68 28 82 35Q96 32 100 43Q113 41 113 53Q127 61 115 70Q112 78 99 73Q91 81 82 71Q73 76 64 70Q53 80 44 73Q31 80 29 71Z"/>
+           <path fill="var(--leaf)" d="M25 62Q23 55 33 52Q32 42 46 42Q50 33 61 39Q68 28 82 35Q96 32 100 43Q114 41 113 53Q109 58 100 55Q97 66 82 61Q74 69 62 61Q49 71 41 62Q33 67 25 62Z"/>
+           <path fill="none" stroke-width="1.4" d="M45 51Q47 46 53 48M70 48Q74 43 80 46M89 51L92 52M39 111L36 107M42 111L44 106M103 109L106 106"/>
+           <path fill="var(--rock)" d="M20 119Q25 109 34 115L40 120Z M95 121L102 113L114 114L119 121Z M115 121Q124 111 135 119Z"/>
+          </g>
+          <g transform="translate(245 125)">
+           <path fill="var(--edge)" opacity=".3" d="M-42 9Q-10 5 48 9Q42 15-42 9Z"/>
+           <g class="pig" transform="translate(0 -14) rotate(-6) scale(.30)">
+            <path fill="#fff" d="M50 2C72-31 108-17 92-4Q100 6 82 9Q78 21 54 16Z"/>
+            <path d="M-61 32L-60-27Q-62-41-55-49Q-81-78-36-64Q0-82 36-63Q75-77 55-48Q65-32 64 29Z"/>
+            <use href="#pig-face" transform="translate(-5 -7) scale(.9)"/>
+            <use href="#pig-ring" transform="translate(0 -96) rotate(-8)"/>
+           </g>
+           <g stroke="#292322" stroke-width="1.65">
+            <path fill="#fffefa" d="M-38-12L-8-6L16-5L37-15L19 7H-20Z"/>
+            <path fill="#ffd3d8" d="M-19 7L-4-11L19 7Z"/>
+            <path fill="none" d="M-4-11L-2 7"/>
+           </g>
+          </g>
+          <g fill="#fffedf">
+           <use href="#sh-spark" x="13" y="107"/><use href="#sh-spark" x="166" y="120"/>
+           <use href="#sh-spark" x="304" y="124"/><use href="#sh-spark" x="95" y="138"/>
+          </g>
+         </svg>
+         <span class="sh-bottom" aria-hidden="true">
+          <span data-l="zh">本月缴费</span><span data-l="en">Monthly bills</span>
+          <span class="sh-meter">2 / 3<i></i><i></i><i></i></span>
+         </span>
+        </button>
+       </div>
+       <div>
+        <div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></svg><span data-l="zh">微信小程序</span><span data-l="en">WeChat Mini Program</span></div>
+        <h2><span data-l="zh">山海有木</span><span data-l="en">Shanhai Youmu</span></h2>
+        <p><span data-l="zh">我把水电费、网费和订气的入口放进了同一个微信小程序。每办完一件就打个勾，打开首页就知道这个月还差哪几项。</span><span data-l="en">I put water, electricity, internet bills and gas orders in one WeChat Mini Program. I check things off as I go, so I can see what’s left for the month at a glance.</span></p>
+        <button type="button" class="jump sh-cycle" aria-describedby="sh-time"><span><span data-l="zh">换个时段看看</span><span data-l="en">Change the light</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M4.5 8a8.5 8.5 0 0 1 16.1 1M19.5 16A8.5 8.5 0 0 1 3.4 15"/></svg></button>
+       </div>
+       <span class="number" aria-hidden="true">03</span>
+      </article>
      </section>
 
      <section id="notes" class="panel" role="tabpanel" aria-labelledby="tab-notes" tabindex="0" hidden>
@@ -903,6 +1044,23 @@ function resetCopy(){
   clearTimeout(copyTimer);
   $('span',copy).textContent=text('复制这段指令','Copy instructions');
 }
+const landscape=$('.sh-view');
+const phases=[
+  ['dawn','晨光','Dawn'],['day','晴昼','Daylight'],
+  ['dusk','晚霞','Sunset'],['night','月夜','Moonlight']
+];
+let phaseIndex=0;
+function showLandscape(){
+  const [id,zh,en]=phases[phaseIndex];
+  landscape.dataset.light=id;
+  $('#sh-time').textContent=text(zh,en);
+}
+function cycleLandscape(){
+  phaseIndex=(phaseIndex+1)%phases.length;
+  showLandscape();
+}
+landscape.addEventListener('click',cycleLandscape);
+$('.sh-cycle').addEventListener('click',cycleLandscape);
 function setLanguage(lang){
   language=lang;
   document.documentElement.lang=lang==='zh'?'zh-CN':'en';
@@ -910,6 +1068,7 @@ function setLanguage(lang){
   all('[data-switch]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.switch===lang)));
   all('[data-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.label.split('|')[lang==='zh'?0:1]));
   updateTerm();
+  showLandscape();
   resetCopy();
   positionLine(false);
   queueRender();
